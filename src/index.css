@@ -38,6 +38,9 @@
     color: var(--color-fg);
     font-family: var(--font-sans);
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    /* Guard against accidental horizontal overflow on small screens. */
+    overflow-x: hidden;
+    max-width: 100%;
   }
 
   ::selection {
