@@ -1,4 +1,4 @@
-import { useSeo } from '../hooks/useSeo'
+import { FortyPercent } from '../components/visuals/FortyPercent'
 import { InternalLink } from '../components/Link'
 import { books } from '../lib/content'
 
@@ -10,15 +10,13 @@ function excerpt(body: string, len = 160): string {
   return text.length > len ? text.slice(0, len).trimEnd() + '…' : text
 }
 
-export default function Books() {
-  useSeo({
-    title: 'Books',
-    description: 'Books Ronak Bhalgami has read, with notes.',
-  })
-
+export default function Reading() {
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-semibold tracking-tight">Books</h1>
+      <header className="mb-8 space-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight">Reading</h1>
+        <p className="text-muted">Books I&apos;ve read, with short notes.</p>
+      </header>
 
       {books.length === 0 ? (
         <p className="text-muted">No books listed yet.</p>
@@ -27,7 +25,7 @@ export default function Books() {
           {books.map((book) => (
             <li key={book.slug}>
               <InternalLink
-                to={`/books/${book.slug}`}
+                to={`/reading/${book.slug}`}
                 className="group flex gap-4 no-underline"
               >
                 {book.cover ? (
@@ -66,6 +64,8 @@ export default function Books() {
           ))}
         </ul>
       )}
+
+      <FortyPercent />
     </div>
   )
 }

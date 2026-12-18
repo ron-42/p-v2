@@ -1,32 +1,37 @@
 import { useEffect } from 'react'
+import { getSeo } from '../lib/seo'
 
-interface SeoOptions {
-  title: string
-  description?: string
-}
-
-function setMeta(selector: string, attr: string, value: string) {
-  let el = document.head.querySelector<HTMLMetaElement>(selector)
+function setTag(
+  tag: 'meta' | 'link',
+  key: string,
+  name: string,
+  valueAttr: string,
+  value: string | undefined
+) {
+  let el = document.head.querySelector(`${tag}[${key}="${name}"]`)
+  if (!value) {
+    el?.remove()
+    return
+  }
   if (!el) {
-    el = document.createElement('meta')
-    const [, name] = selector.match(/\[(?:name|property)="(.+)"\]/) ?? []
-    if (selector.includes('property')) el.setAttribute('property', name)
-    else el.setAttribute('name', name)
+    el = document.createElement(tag)
+    el.setAttribute(key, name)
     document.head.appendChild(el)
   }
-  el.setAttribute(attr, value)
+  el.setAttribute(valueAttr, value)
 }
 
-const SITE = 'Ronak Bhalgami'
-
-export function useSeo({ title, description }: SeoOptions) {
+/** Keeps <head> in step with client-side navigation. See lib/seo.ts. */
+export function useSeo(pathname: string) {
   useEffect(() => {
-    const fullTitle = title === SITE ? title : `${title} · ${SITE}`
-    document.title = fullTitle
-    setMeta('meta[property="og:title"]', 'content', fullTitle)
-    if (description) {
-      setMeta('meta[name="description"]', 'content', description)
-      setMeta('meta[property="og:description"]', 'content', description)
-    }
-  }, [title, description])
+    const seo = getSeo(pathname)
+    document.title = seo.title
+    setTag('meta', 'name', 'description', 'content', seo.description)
+    setTag('meta', 'name', 'robots', 'content', seo.noindex ? 'noindex' : undefined)
+    setTag('meta', 'property', 'og:title', 'content', seo.title)
+    setTag('meta', 'property', 'og:description', 'content', seo.description)
+    setTag('meta', 'property', 'og:type', 'content', seo.type)
+    setTag('meta', 'property', 'og:url', 'content', seo.canonical)
+    setTag('link', 'rel', 'canonical', 'href', seo.canonical)
+  }, [pathname])
 }

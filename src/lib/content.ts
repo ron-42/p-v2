@@ -21,6 +21,8 @@ export interface Book {
 
 export interface Photo {
   src: string
+  /** Small square version for the grid; falls back to `src`. */
+  thumb: string
   name: string
   caption?: string
 }
@@ -124,9 +126,25 @@ const photoFiles = import.meta.glob(
   { eager: true, import: 'default' }
 ) as Record<string, string>
 
+const thumbFiles = import.meta.glob('/src/assets/photos/thumbs/*.webp', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>
+
+const captionOrder = Object.keys(captions)
+const position = (name: string) => {
+  const i = captionOrder.indexOf(name)
+  return i === -1 ? captionOrder.length : i
+}
+
 export const photos: Photo[] = Object.entries(photoFiles)
   .map(([path, src]) => {
     const name = path.split('/').pop() ?? path
-    return { src, name, caption: captions[name] }
+    const base = name.replace(/\.\w+$/, '')
+    const thumb = thumbFiles[`/src/assets/photos/thumbs/${base}.webp`] ?? src
+    return { src, thumb, name, caption: captions[name] }
   })
-  .sort((a, b) => a.name.localeCompare(b.name))
+  .sort(
+    (a, b) =>
+      position(a.name) - position(b.name) || a.name.localeCompare(b.name)
+  )

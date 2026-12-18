@@ -11,6 +11,14 @@
   --color-muted: #6b7280;
   --color-border: #e5e7eb;
   --color-accent: #2563eb;
+
+  /* Soft tints, only for the drawings in src/components/visuals. */
+  --color-viz-blue: #7ba7e0;
+  --color-viz-violet: #a794dc;
+  --color-viz-teal: #5fb0b0;
+  --color-viz-green: #55a67d;
+  --color-viz-amber: #d49a45;
+  --color-viz-rose: #c4525f;
 }
 
 @layer base {
@@ -25,6 +33,12 @@
     --color-muted: #8a8a8a;
     --color-border: #232323;
     --color-accent: #60a5fa;
+    --color-viz-blue: #8fb4e8;
+    --color-viz-violet: #b5a5e6;
+    --color-viz-teal: #7fc4c2;
+    --color-viz-green: #86c9a4;
+    --color-viz-amber: #e3b878;
+    --color-viz-rose: #e5959d;
   }
 
   html {

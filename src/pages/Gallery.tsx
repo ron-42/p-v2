@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useSeo } from '../hooks/useSeo'
+import { createPortal } from 'react-dom'
 import { getLenis } from '../hooks/useSmoothScroll'
+import { MiddleOut } from '../components/visuals/MiddleOut'
 import { Skeleton } from '../components/Skeleton'
 import { photos, type Photo } from '../lib/content'
 
@@ -16,7 +17,11 @@ function Thumb({ photo, onOpen }: { photo: Photo; onOpen: () => void }) {
     >
       {!loaded && <Skeleton className="absolute inset-0 rounded-md" />}
       <img
-        src={photo.src}
+        // On a prerendered page the image can load before React attaches onLoad.
+        ref={(el) => {
+          if (el?.complete) setLoaded(true)
+        }}
+        src={photo.thumb}
         alt={photo.caption ?? ''}
         loading="lazy"
         onLoad={() => setLoaded(true)}
@@ -65,7 +70,9 @@ function Lightbox({
   onPrev: () => void
   onNext: () => void
 }) {
-  return (
+  // Portalled to <body>: Layout's page wrapper has `will-change: transform`,
+  // which would otherwise make `fixed` relative to the page column.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-8"
       onClick={onClose}
@@ -76,7 +83,7 @@ function Lightbox({
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute top-4 right-4 cursor-pointer p-2 text-2xl leading-none text-white/70 transition-colors hover:text-white"
+        className="absolute top-4 right-4 z-10 cursor-pointer p-2 text-2xl leading-none text-white/70 transition-colors hover:text-white"
       >
         ×
       </button>
@@ -90,7 +97,7 @@ function Lightbox({
               onPrev()
             }}
             aria-label="Previous photo"
-            className="absolute left-3 cursor-pointer p-3 text-3xl leading-none text-white/60 transition-colors hover:text-white sm:left-6"
+            className="absolute left-3 z-10 cursor-pointer p-3 text-3xl leading-none text-white/60 transition-colors hover:text-white sm:left-6"
           >
             ‹
           </button>
@@ -101,7 +108,7 @@ function Lightbox({
               onNext()
             }}
             aria-label="Next photo"
-            className="absolute right-3 cursor-pointer p-3 text-3xl leading-none text-white/60 transition-colors hover:text-white sm:right-6"
+            className="absolute right-3 z-10 cursor-pointer p-3 text-3xl leading-none text-white/60 transition-colors hover:text-white sm:right-6"
           >
             ›
           </button>
@@ -119,16 +126,12 @@ function Lightbox({
           </figcaption>
         )}
       </figure>
-    </div>
+    </div>,
+    document.body
   )
 }
 
-export default function Photos() {
-  useSeo({
-    title: 'Photos',
-    description: 'A few photos by Ronak Bhalgami.',
-  })
-
+export default function Gallery() {
   const [active, setActive] = useState<number | null>(null)
 
   const close = useCallback(() => setActive(null), [])
@@ -156,7 +159,7 @@ export default function Photos() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-semibold tracking-tight">Photos</h1>
+      <h1 className="mb-8 text-2xl font-semibold tracking-tight">Gallery</h1>
 
       {photos.length === 0 ? (
         <p className="text-muted">No photos yet.</p>
@@ -167,6 +170,8 @@ export default function Photos() {
           ))}
         </div>
       )}
+
+      <MiddleOut />
 
       {active !== null && (
         <Lightbox
