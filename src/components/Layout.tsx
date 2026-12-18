@@ -1,6 +1,7 @@
 import { Suspense, useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { NavLink, useLocation, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { scrollToTop } from '../hooks/useSmoothScroll'
 import { ThemeToggle } from './ThemeToggle'
 import { PageLoader } from './PageLoader'
 import { StatusLine } from './visuals/StatusLine'
@@ -25,11 +26,11 @@ const pageVariants = {
   enter: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const },
   },
   exit: {
     opacity: 0,
-    transition: { duration: 0.1, ease: 'easeIn' as const },
+    transition: { duration: 0.12, ease: 'easeOut' as const },
   },
 }
 
@@ -42,6 +43,9 @@ function navLinkClass({ isActive }: { isActive: boolean }) {
 
 export function Layout() {
   const location = useLocation()
+  // An element, not <Outlet />: the page that is fading out keeps its own
+  // content. <Outlet /> would switch to the new page before the fade.
+  const page = useOutlet()
   const reduceMotion = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -142,7 +146,11 @@ export function Layout() {
       </header>
 
       <main className="flex-1 pb-16">
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence
+          mode="wait"
+          initial={false}
+          onExitComplete={scrollToTop}
+        >
           <motion.div
             key={location.pathname}
             variants={reduceMotion ? undefined : pageVariants}
@@ -152,7 +160,7 @@ export function Layout() {
             style={{ willChange: 'opacity, transform' }}
           >
             <Suspense fallback={<PageLoader />}>
-              <Outlet />
+              {page}
             </Suspense>
           </motion.div>
         </AnimatePresence>

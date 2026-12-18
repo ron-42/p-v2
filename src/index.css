@@ -45,6 +45,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    /* Short and long pages line up where scrollbars take space. */
+    scrollbar-gutter: stable;
   }
 
   body {

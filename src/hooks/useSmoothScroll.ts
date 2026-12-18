@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
 import { useReducedMotion } from 'framer-motion'
 import Lenis from 'lenis'
 
@@ -10,12 +9,19 @@ export function getLenis(): Lenis | null {
   return lenisInstance
 }
 
+/** Jumps to the top. Layout calls this between pages, while neither is visible. */
+export function scrollToTop() {
+  if (lenisInstance) {
+    lenisInstance.scrollTo(0, { immediate: true, force: true })
+  } else {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+  }
+}
+
 /**
- * Sets up Lenis momentum/inertia smooth scrolling and resets scroll position
- * on route change. Disabled when the user prefers reduced motion.
+ * Sets up Lenis momentum/inertia smooth scrolling. Disabled when the user prefers reduced motion.
  */
 export function useSmoothScroll() {
-  const { pathname } = useLocation()
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
@@ -44,13 +50,4 @@ export function useSmoothScroll() {
       lenisInstance = null
     }
   }, [reduceMotion])
-
-  // Reset to top instantly on navigation.
-  useEffect(() => {
-    if (lenisInstance) {
-      lenisInstance.scrollTo(0, { immediate: true })
-    } else {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
-    }
-  }, [pathname])
 }
