@@ -3,14 +3,22 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ThemeToggle } from './ThemeToggle'
 import { PageLoader } from './PageLoader'
+import { StatusLine } from './visuals/StatusLine'
+import { books, photos, writingPosts } from '../lib/content'
 
+// Content sections only appear in the nav once they have something in them.
 const navItems = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/projects', label: 'Projects', end: false },
-  { to: '/writing', label: 'Writing', end: false },
-  { to: '/books', label: 'Books', end: false },
-  { to: '/photos', label: 'Photos', end: false },
-]
+  { to: '/', label: 'Home', end: true, show: true },
+  { to: '/projects', label: 'Projects', end: false, show: true },
+  {
+    to: '/writing',
+    label: 'Writing',
+    end: false,
+    show: writingPosts.length > 0,
+  },
+  { to: '/reading', label: 'Reading', end: false, show: books.length > 0 },
+  { to: '/gallery', label: 'Gallery', end: false, show: photos.length > 0 },
+].filter((item) => item.show)
 
 const pageVariants = {
   initial: { opacity: 0, y: 6 },
@@ -150,8 +158,8 @@ export function Layout() {
         </AnimatePresence>
       </main>
 
-      <footer className="text-muted border-border border-t py-8 text-sm">
-        <span>© {new Date().getFullYear()} Ronak Bhalgami</span>
+      <footer className="border-border border-t py-8">
+        <StatusLine />
       </footer>
     </div>
   )

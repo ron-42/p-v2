@@ -1,7 +1,6 @@
 import { useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { useSeo } from '../hooks/useSeo'
 import { InternalLink } from '../components/Link'
 import { getBook } from '../lib/content'
 import { formatDate } from '../lib/format'
@@ -11,18 +10,13 @@ export default function BookPost() {
   const { slug } = useParams<{ slug: string }>()
   const book = slug ? getBook(slug) : undefined
 
-  useSeo({
-    title: book ? book.title : 'Books',
-    description: book ? `Notes on ${book.title} by ${book.author}` : undefined,
-  })
-
   if (!book) return <NotFound />
 
   return (
     <article>
       <div className="mb-8">
-        <InternalLink to="/books" className="text-muted text-sm">
-          ← Books
+        <InternalLink to="/reading" className="text-muted text-sm">
+          ← Reading
         </InternalLink>
       </div>
 

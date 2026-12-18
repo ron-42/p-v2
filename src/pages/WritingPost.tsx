@@ -1,7 +1,6 @@
 import { useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { useSeo } from '../hooks/useSeo'
 import { InternalLink } from '../components/Link'
 import { getWritingPost } from '../lib/content'
 import { formatDate } from '../lib/format'
@@ -10,11 +9,6 @@ import NotFound from './NotFound'
 export default function WritingPost() {
   const { slug } = useParams<{ slug: string }>()
   const post = slug ? getWritingPost(slug) : undefined
-
-  useSeo({
-    title: post ? post.title : 'Writing',
-    description: post?.summary,
-  })
 
   if (!post) return <NotFound />
 

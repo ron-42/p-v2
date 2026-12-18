@@ -1,14 +1,8 @@
-import { useSeo } from '../hooks/useSeo'
 import { InternalLink } from '../components/Link'
 import { writingPosts } from '../lib/content'
 import { formatDate } from '../lib/format'
 
 export default function Writing() {
-  useSeo({
-    title: 'Writing',
-    description: 'Notes and essays by Ronak Bhalgami.',
-  })
-
   return (
     <div>
       <h1 className="mb-8 text-2xl font-semibold tracking-tight">Writing</h1>
