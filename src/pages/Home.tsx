@@ -25,23 +25,21 @@ export default function Home() {
           Ronak Bhalgami
         </h1>
         <p className="text-fg leading-relaxed">
-          AI Engineer who helped build OpsAI, an autonomous SRE agent, at{' '}
-          <ExternalLink href="https://middleware.io">
-            Middleware.io
-          </ExternalLink>{' '}
-          (YC W23)
+          AI/ML engineer. Explorer. Wanderer.
         </p>
         <p className="text-muted text-sm">Ahmedabad, India</p>
         <InvestigationLog />
         <p className="text-muted leading-relaxed">
           I&apos;m an AI engineer focused on agentic systems. Most recently I
-          worked on autonomous SRE tooling. Before that I built production
-          agentic workflows, knowledge graphs, and RAG pipelines for an
-          observability platform.
+          worked on autonomous SRE tooling at{' '}
+          <ExternalLink href="https://middleware.io">
+            Middleware.io
+          </ExternalLink>{' '}
+          (YC W23). Before that I built production agentic workflows, knowledge
+          graphs, and RAG pipelines for an observability platform.
         </p>
         <p className="text-muted leading-relaxed">
-          Away from the screen, I&apos;m a bit of a wanderer. I love hiking,
-          running, and{' '}
+          Away from the screen, I love hiking, running, and{' '}
           <InternalLink to="/gallery">taking photos</InternalLink>, and
           I&apos;m happiest somewhere near mountains or a river.
         </p>
