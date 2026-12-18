@@ -29,7 +29,7 @@ export function useSeo(pathname: string) {
     setTag('meta', 'name', 'description', 'content', seo.description)
     setTag('meta', 'name', 'robots', 'content', seo.noindex ? 'noindex' : undefined)
     setTag('meta', 'property', 'og:title', 'content', seo.title)
-    setTag('meta', 'property', 'og:description', 'content', seo.description)
+    setTag('meta', 'property', 'og:description', 'content', seo.social ?? seo.description)
     setTag('meta', 'property', 'og:type', 'content', seo.type)
     setTag('meta', 'property', 'og:url', 'content', seo.canonical)
     setTag('link', 'rel', 'canonical', 'href', seo.canonical)

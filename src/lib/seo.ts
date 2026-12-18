@@ -9,6 +9,8 @@ const NAME = 'Ronak Bhalgami'
 export interface Seo {
   title: string
   description: string
+  /** Text for link previews (chat apps, social); defaults to `description`. */
+  social?: string
   type: 'website' | 'profile' | 'article'
   /** Absolute URL, or undefined when SITE_URL is unknown. */
   canonical?: string
@@ -33,6 +35,8 @@ function describe(path: string): Seo | undefined {
         title: `${NAME} · AI Engineer`,
         description:
           'Ronak Bhalgami is an AI engineer in Ahmedabad, India, who helped build OpsAI, an autonomous SRE agent, at Middleware.io. Agents, LLM evaluation, and RAG.',
+        social:
+          'AI, ML, and a fair bit of wandering. Mostly curious, occasionally lost.',
         type: 'profile',
         canonical: url,
         jsonLd: {
@@ -67,7 +71,7 @@ function describe(path: string): Seo | undefined {
     case '/projects':
       return page(
         'Projects & Research',
-        'Open source projects and research papers by Ronak Bhalgami: OpsAI, multi-agent root cause analysis, SimCSE from scratch, LLM token accounting, and quantum machine learning.'
+        'Open source projects and research papers by Ronak Bhalgami: multi-agent root cause analysis, SimCSE from scratch, LLM token accounting, and quantum machine learning.'
       )
     case '/writing':
       return page('Writing', 'Notes and essays by Ronak Bhalgami.')
