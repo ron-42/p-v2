@@ -8,6 +8,10 @@
     animation: viz-line 300ms ease-out both;
   }
 
+  .viz-spin {
+    animation: viz-spin 4s linear infinite;
+  }
+
   .viz-breathe {
     animation: viz-breathe 5s ease-in-out infinite;
   }
@@ -49,6 +53,11 @@
   }
 }
 
+/* Only a fade, so it also runs with reduced motion. */
+.viz-late {
+  animation: viz-late 200ms ease-out 150ms both;
+}
+
 .viz-flow {
   stroke-dasharray: 2.5 1.5;
 }
@@ -57,6 +66,16 @@
   from {
     opacity: 0;
     transform: translateY(2px);
+  }
+}
+@keyframes viz-late {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes viz-spin {
+  to {
+    transform: rotate(1turn);
   }
 }
 @keyframes viz-breathe {
