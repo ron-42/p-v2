@@ -3,7 +3,7 @@ import { NavLink, useLocation, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { scrollToTop } from '../hooks/useSmoothScroll'
 import { ThemeToggle } from './ThemeToggle'
-import { PageLoader } from './PageLoader'
+import { Endurance } from './visuals/Endurance'
 import { StatusLine } from './visuals/StatusLine'
 import { books, photos, writingPosts } from '../lib/content'
 
@@ -159,7 +159,13 @@ export function Layout() {
             exit="exit"
             style={{ willChange: 'opacity, transform' }}
           >
-            <Suspense fallback={<PageLoader />}>
+            <Suspense
+              fallback={
+                <div className="flex justify-center py-24">
+                  <Endurance size={72} caption />
+                </div>
+              }
+            >
               {page}
             </Suspense>
           </motion.div>

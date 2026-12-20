@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { getLenis } from '../hooks/useSmoothScroll'
+import { Endurance } from '../components/visuals/Endurance'
 import { MiddleOut } from '../components/visuals/MiddleOut'
 import { Skeleton } from '../components/Skeleton'
 import { photos, type Photo } from '../lib/content'
@@ -15,7 +16,14 @@ function Thumb({ photo, onOpen }: { photo: Photo; onOpen: () => void }) {
       className="group relative block aspect-square overflow-hidden rounded-md"
       aria-label={photo.caption ?? 'Open photo'}
     >
-      {!loaded && <Skeleton className="absolute inset-0 rounded-md" />}
+      {!loaded && (
+        <>
+          <Skeleton className="absolute inset-0 rounded-md" />
+          <span className="absolute inset-0 flex items-center justify-center">
+            <Endurance size={36} />
+          </span>
+        </>
+      )}
       <img
         // On a prerendered page the image can load before React attaches onLoad.
         ref={(el) => {
@@ -41,7 +49,9 @@ function LightboxImage({ photo }: { photo: Photo }) {
   return (
     <div className="relative flex items-center justify-center">
       {!loaded && (
-        <Skeleton className="absolute h-[60dvh] w-[42dvh] max-w-[80vw] bg-white/10" />
+        <div className="flex h-[60dvh] w-[80vw] max-w-sm items-center justify-center">
+          <Endurance size={88} caption className="text-white/70" />
+        </div>
       )}
       <img
         src={photo.src}
@@ -50,7 +60,7 @@ function LightboxImage({ photo }: { photo: Photo }) {
         className={[
           'max-h-[80dvh] max-w-full rounded-md object-contain',
           'transition-opacity duration-300',
-          loaded ? 'opacity-100' : 'opacity-0',
+          loaded ? 'opacity-100' : 'absolute opacity-0',
         ].join(' ')}
       />
     </div>
